@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Impact of Technology on the Watch Industry</title>
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+            background-color: lavenderblush;
+        }
+
+        /* Header Styles */
+        header {
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 1rem 2rem;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background-color: #800000;
+            color: white;
+            box-shadow: 0 2px 4px black;
+        }
+
+        .navbar {
+            display: flex;
+            color: white;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            gap: 20px;
+        }
+
+        /* Navigation Links */
+        .homes ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .homes ul li {
+            display: inline;
+        }
+
+        .homes ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .homes ul li a:hover {
+            color: #f4a261;
+        }
+
+        /* Symbols Styling */
+        .Symbol ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .Symbol ul li {
+            display: inline;
+        }
+
+        .Symbol ul li a img {
+            vertical-align: middle;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .Symbol ul li a img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Cart Style */
+        .cart-box {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            z-index: 1001;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background-color: white;
+        }
+
+        .cart-box.active {
+            transform: translateX(0);
+        }
+
+        .cart-box h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: black;
+            text-align: center;
+        }
+
+        #cart-message {
+            text-align: center;
+            color: black;
+            font-size: 1rem;
+        }
+
+        #cart-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        #cart-items li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid maroon;
+        }
+
+        .cart-box button {
+            align-self: center;
+            padding: 0.8rem 1.5rem;
+            background-color: maroon;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .cart-box button:hover {
+            background-color: green;
+        }
+
+        /* Container Styles */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Article Styles */
+        article {
+            margin-bottom: 20px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        article h3 {
+            margin-top: 0;
+            font-size: 20px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        article p {
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        /* Image Styles */
+        .article-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header 2 Description */
+        .header2 {
+            color: #800000;
+            font-size: 25px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .header3 {
+            color: #800000;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        /* Footer Styles */
+        .footer {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            background-color: #800000;
+            padding: 10px 10px;
+            color: white;
+        }
+
+        .copyright {
+            display: flex;
+            color: black;
+            font-size: small;
+            font-style: italic;
+            align-items: center;
+            padding: 10px 10px;
+            justify-content: center;
+        }
+
+        .ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            color: white !important;
+        }
+
+        .ul:hover {
+            background-color: #800000;
+            color: white;
+            transition: background-color 0.3s ease;
+            transition: color 0.3s ease;
+        }
+
+        .ul li {
+            margin-bottom: 10px;
+        }
+
+        .ul li a {
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="navbar">
+            <h2>ETERNAL</h2>
+            <nav>
+                <div class="homes">
+                    <ul>
+                        <li><a href="./home.html">Home</a></li>
+                        <li><a href="./Blog.html">Blog</a></li>
+                        <li><a href="../products all/products.html">Product</a></li>
+                        <li><a href="../Research/Research.html">Research</a></li>
+                        <li><a href="./aboutus.html">About Us</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <!-- Cart and Profile Icons -->
+            <div class="Symbol">
+                <ul>
+                    <li><a onclick="toggleCart()">
+                            <img src="../photos/CART.JPG" alt="cart Symbol" width="40" height="24" class="cart">
+                        </a>
+                    </li>
+                    <li><a href="profile">
+                            <img src="../photos/profile.png.webp" alt="profile" width="40" height="24" class="shape">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h2 class="header2">The Impact of Technology on the Watch Industry</h2>
+
+        <article>
+            <img src="../photos/download (2).jpeg" alt="Watch innovation" class="article-image">
+            <h3 class="header3">Introduction</h3>
+            <p>Technological advancements have modernized the watch industry, combining innovation with tradition. Smartwatches have also introduced sustainable practices in design, marketing, and wearing watches. This innovatively incorporated into design, function, and production. It has transformed the industry and pattern of demand in the process.</p>
+        </article>
+
+        <article>
+            <h3 class="header3">The Rise of Smartwatches</h3>
+            <p>Smartwatches have revolutionized the game, with health-related fitness tracking, GPS, and smartphone integration. Brands like Apple and Samsung integrate functionality with sleek designs.</p>
+        </article>
+
+        <article>
+            <h3 class="header3">Technological Advancements in Design</h3>
+            <p>Innovative materials, such as ceramic and titanium, add strength and beauty, making the watch a wearable work of art.</p>
+        </article>
+
+        <article>
+            <h3 class="header3">Consumer Trends and Preferences</h3>
+            <p>Today's consumers want more than just to tell time; they want to track fitness, have water-resistant features, and enjoy 'green' options.</p>
+        </article>
+
+        <article>
+            <h3 class="header3">Technology in Watch Sales</h3>
+            <p>E-commerce and digital platforms allow for global reach while providing virtual try-ons and AR displays for an enriched shopping experience.</p>
+            <img src="../photos/download(4).jpg.jpeg" alt="Online watch shopping" class="article-image">
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div>
+            <h3>Eternal</h3>
+            <p>Your own place for exceptional accessories</p>
+            <p>Quality you can trust</p>
+            <a href="facebook">
+                <img src="../photos/facebook22.jpeg" alt="facebook" width="20">
+            </a>
+            <a href="insta">
+                <img src="../photos/insta22.jpeg" alt="insta" width="20">
+            </a>
+            <a href="linkedin">
+                <img src="../photos/linked22.png" alt="linkedin" width="20">
+            </a>
+            <a href="twitter">
+                <img src="../photos/twitter2.png" alt="twitter" width="20">
+            </a>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <ul class="ul">
+                <li><a href="./home.html">Home</a></li>
+                <li><a href="./Blog.html">Blog</a></li>
+                <li><a href="../products all/products.html">Product</a></li>
+                <li><a href="../Research/Research.html">Research</a></li>
+                <li><a href="./aboutus.html">About Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Customer Services</h3>
+            <p>Shipping & Refunds</p>
+            <p>Privacy and Policy</p>
+            <p>Terms of Services</p>
+            <p>Contact Us</p>
+            <p>Support</p>
+        </div>
+        <div>
+            <h3>Contact Us</h3>
+            <p><strong>Email:</strong> Eternal@gmail.com</p>
+            <p><strong>Phone:</strong> 98********</p>
+            <p><strong>Address:</strong> Biratnagar-07, Nepal</p>
+        </div>
+    </footer>
+
+    <div class="copyright">
+        <p>&copy; 2025. Eternal. All rights reserved.</p>
+        <p>Designed by team.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!-- personal portfolio -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekta Rai | Portfolio</title>
+   <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: rgb(25, 25, 36);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+}
+
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.profile-pic {
+    width: 200px;  /* Set desired width */
+    height: 200px; /* Ensure equal height for square shape */
+    object-fit: cover;  /* Ensures the image covers the area without distortion */
+    border-radius: 10px; /* Optional: adds slightly rounded corners */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    align-items:end;
+}
+.profile-pic:hover{
+    transform: scale(1.1);
+}
+
+.project {
+    background: #fff;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+}
+
+form {
+    max-width: 400px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(25, 25, 36,0.2);
+}
+
+form input, form textarea {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+form button {
+    width: 100%;
+    background:  rgb(25, 25, 36);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    background-color:  rgb(25, 25, 36);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    background:rgb(25, 25, 36);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+   </style>
+</head>
+<body>
+    <header>
+        <h1>Ekta Rai</h1>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2> <br>
+        <img src="/photos/Ekta.jpg" alt="Ekta Rai" class="profile-pic"> 
+        <br> <br>
+        <p><b>Hello! I'm Ekta Rai,I am the Student of BIT at Itahari International College.</b>
+        </p> <br>
+        <p><b>Role: Member</b></p> <br>
+        <p><b>I created Product page.</b></p><br>
+        <button onclick="showMessage()">Thanks for visit</button>
+    </section>
+
+    <section id="projects">
+        <h2>My Projects</h2>
+        <div class="project">
+            <h3>E-commerce Website</h3>
+            <p>A functional Product page. </p>
+        </div>
+        <div class="project">
+            <h3>Wireframing</h3>
+            <p>I designed Wireframes.</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form id="contact-form">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p id="form-message"></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Ekta Rai. All rights reserved.</p>
+    </footer>
+
+   <script>
+    function showMessage() {
+    alert("Thanks for visiting my portfolio! Feel free to explore my work.");
+}
+
+document.getElementById('contact-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    let name = document.getElementById('name').value;
+    let email = document.getElementById('email').value;
+    let message = document.getElementById('message').value;
+    
+    if (name && email && message) {
+        document.getElementById('form-message').innerText = "Thank you, " + name + "! Your message has been sent.";
+        document.getElementById('contact-form').reset();
+    } else {
+        document.getElementById('form-message').innerText = "Please fill out all fields.";
+    }
+});
+
+   </script>
+</body>
+</html>

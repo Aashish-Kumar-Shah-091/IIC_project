@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-COMMERCE</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+    <!-- this is header section where we made navigation bar and brand name and profile and cart -->
+    <header>
+        <div class="navbar">
+            <h2>ETERNAL</h2>
+            <nav>
+                <div class="homes">
+                    <ul>
+                        <li><a href="./home.html">Home</a></li>
+                        <li><a href="./Blog.html">Blog</a></li>
+                        <li><a href="../products all/products.html">Product</a></li>
+                        <li><a href="../Research/Research.html">Research</a></li>
+                        <li><a href="./aboutus.html">About Us</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <!-- it is symbols i.e. cart profile logo -->
+            <div class="Symbol">
+                <ul>
+                    <li><a onclick="toggleCart()">
+                            <img src="../photos/CART.JPG" alt="cart Symbol" width="40" height="24" class="cart">
+                        </a>
+                    </li>
+                    <li><a href="profile">
+                            <img src="../photos/profile.png.webp" alt="profile" width="40" height="24" class="shape">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="cart-box" class="cart-box">
+            <h3 >Your Cart</h3>
+            <!-- Message when cart is empty -->
+            <div id="cart-message" style="display: none;">
+                <p>No products in the cart.</p>
+                <button onclick="goToShopping()">Go to Shopping</button>
+            </div>
+            <!-- List of products in the cart -->
+            <ul id="cart-items" style="display: none;"></ul>
+            <button onclick="clearCart()">Clear Cart</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- here ve overlap over the picture and shown the company name andd  -->
+        <div class="hero">
+            <div class="hero-slider">
+                <img src="../photos/background.png" alt="background photo" width="100%">
+                <div class="slider-content">
+                    <h1>Eternal Elegance</h1>
+                    <p>Explore our selection of luxury watches.</p>
+                    <a href="../products all/products.html"><button class="cta-btn">Shop Now</button></a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="item">
+        <h1>Our featured collection</h1><br>
+        <div class="item-grid">
+            <div class="item-block">
+                <img src="../photos/g-shock.avif" alt="G-shock MRG watch" width="250" class="watch-image">
+                <!-- <div class="item-info"> -->
+                <h4 class="item-name">G-shock MRG</h4>
+                <p class="item-price">Rs. 40,000</p>
+                <a href="../products all/products.html" class="button"> <button>Shop now</button></a>
+
+            </div>
+            <div class="item-block">
+                <img src="../photos/rado item.avif" alt="Captain cook watch" width="250" class="watch-image">
+                <!-- <div class="item-info"> -->
+                <h4 class="item-name">Captain Cook</h4>
+                <p class="item-price">Rs.90,000</p>
+                <a href="../products all/products.html" class="button"> <button>Shop now</button></a>
+
+            </div>
+            <div class="item-block">
+                <img src="../photos/g2-shock.avif" alt="G-shock full metal watch" width="250" class="watch-image">
+                <!-- <div class="item-info"> -->
+                <h4 class="item-name">G-shock Full Metal</h4>
+                <p class="item-price">Rs.50,000</p>
+                <a href="../products all/products.html" class="button"> <button>Shop now</button></a>
+
+            </div>
+        </div>
+    </section>
+    <section class="Categories">
+        <h2 class="h2">Categories Showcases</h2>
+        <div class="categories-showcase">
+            <div class="categories-grid">
+                <img src="../photos/rado2.avif" alt="Mens watches" width="250">
+                <h3>Mens Watches</h3>
+                <a href="../products all/products.html" class="button"> <button>Shop Now</button></a>
+            </div>
+            <div class="categories-grid">
+                <img src="../photos/rado3.avif" alt="Womens watches" width="250">
+                <h3>Womens Watches</h3>
+                <a href="../products all/products.html" class="button"> <button>Shop Now</button></a>
+            </div>
+            <div class="categories-grid">
+                <img src="../photos/rado item.avif" alt="Kids watches" width="250">
+                <h3>Kids Watches</h3>
+                <a href="/products all/products.html" class="button"> <button>Shop Now</button></a>
+            </div>
+            <div class="categories-grid">
+                <img src="../photos/rado2.avif" alt="Luxury watches" width="250">
+                <h3>Luxury Watches</h3>
+                <a href="../products all/products.html" class="button"> <button>Shop Now</button></a>
+            </div>
+        </div>
+    </section>
+    <section class="Special-offers">
+        <h2>Special Offers</h2>
+        <div class="offers">
+            <div class="offers-name">
+                <img src="../photos/rado2.avif" alt="Mens watches offer" width="250">
+                <h3>Mens Watches</h3>
+                <p>upto 20% discount</p>
+                <a href="../products all/products.html" class="button"> <button>Shop now</button></a>
+            </div>
+            <div class="offers-name">
+                <img src="../photos/rado3.avif" alt="Womens watches offer" width="250">
+                <h3>Womens Watches</h3>
+                <p>upto 15% discount</p>
+                <a href="../products all/products.html" class="button"> <button>Shop now</button></a>
+            </div>
+            <div class="offers-name">
+                <img src="../photos/g-shock.avif" alt="Kids watches offer" width="250">
+                <h3>Kids Watches</h3>
+                <p>upto 40% discount</p>
+                <a href="/products all/products.html" class="button"> <button>Shop now</button></a>
+            </div>
+            <div class="offers-name">
+                <img src="../photos/g2-shock.avif" alt="Luxury watches offer" width="250">
+                <h3>Luxury Watches</h3>
+                <p>upto 30% discount</p>
+                <a href="../products all/products.html" class="button"> <button>Shop now</button></a>
+            </div>
+        </div>
+    </section>
+    <div class="signup-newsletter">
+        <h2>Newsletter Subscription</h2>
+        <form action="#">
+            <input type="email" placeholder="Please enter your email" required>
+            <button class="Subscribe"> Subscribe</button>
+        </form>
+    </div>
+    <footer class="footer">
+        <div>
+            <h3>Eternal</h3>
+            <p>your own place for exceptional accessories</p>
+            <p>Quality you can trust</p>
+            <a href="facebook">
+                <img src="../photos/facebook22.jpeg" alt="facebook" width="20">
+            </a>
+            <a href="insta">
+                <img src="../photos/insta22.jpeg" alt="insta" width="20">
+            </a>
+            <a href="linkedin">
+                <img src="../photos/linked22.png" alt="linkedin" width="20">
+            </a>
+            <a href="twitter">
+                <img src="../photos/twitter2.png" alt="twitter" width="20">
+            </a>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <ul class="ul">
+                <li><a href="./home.html">Home</a></li>
+                <li><a href="./Blog.html">Blog</a></li>
+                <li><a href="../products all/products.html">Product</a></li>
+                <li><a href="../Research/Research.html">Research</a></li>
+                <li><a href="./aboutus.html">About Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Customer Services</h3>
+            <p>Shipping & Refunds</p>
+            <p>Privacy and Policy</p>
+            <p>Terms of Services</p>
+            <p>Contact Us</p>
+            <p>Support</p>
+        </div>
+        <div>
+            <h3>Contact Us</h3>
+            <p><b>Email:</b> Eternal@gmail.com</p>
+            <p><b>Phone:</b> 98********</p>
+            <p><b>Address:</b> Biratnagar-07, Nepal</p>
+        </div>
+    </footer>
+    <div class="copyright">
+        <p>© 2025. Eternal. All rights Reserved.</p>
+        <br>
+        <p>Designed by team.</p>
+    </div>
+    <hr>
+    <script src="./Script.js"></script>
+</body>
+
+</html>

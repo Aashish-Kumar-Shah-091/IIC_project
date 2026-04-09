@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research page</title>
+</head>
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: lavenderblush;
+}
+/* header start */
+header {
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 1rem 2rem;
+    width: 100%;
+    top: 0;
+    z-index: 100%;
+    background-color: #800000;
+    color: white;
+    box-shadow: 0 2px 4px black;
+}
+.navbar {
+    display: flex;
+    color: white;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.navbar h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    gap: 20px;
+}
+/* Navigation links */
+.homes ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+}
+.homes ul li {
+    display: inline;
+}
+.homes ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+.homes ul li a:hover {
+    color: #f4a261;
+}
+/* Symbols styling */
+.Symbol ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+}
+.Symbol ul li {
+    display: inline;
+}
+.Symbol ul li a img {
+    vertical-align: middle;
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+}
+.Symbol ul li a img:hover {
+    transform: scale(1.1);
+}
+/* header done */
+.top{
+    color: #800000;
+}
+.list{
+    font-size: 18px;
+}
+.home-title{
+    color: #800000;
+    text-align: center;
+}
+.pro-title{
+    color: #800000;
+    text-align: center;
+}
+.foo-title{
+    color: #800000;
+    text-align: center;
+}
+.form-title{
+    color: #800000;
+    text-align: center;
+}
+.box{
+    text-align: center;
+    display: flex;
+    justify-content: space-evenly;
+}
+.box img{
+    width: 300px;
+   border-radius: 10px;
+}
+#home{
+    background-color: floralwhite;
+    height: 300px;
+    border: 2px solid #800000 ;
+    margin: 10px 20px 20px 20px;
+    border-radius: 5px;
+}
+#product{
+    background-color: floralwhite;
+    height: 300px;
+    border: 2px solid #800000 ;
+    margin: 10px 20px 20px 20px;
+    border-radius: 5px;
+}
+#footer{
+    background-color: floralwhite;
+    height: 300px;
+    border: 2px solid #800000 ;
+    margin: 10px 20px 20px 20px;
+    border-radius: 5px;
+}
+#form{
+    background-color: floralwhite;
+    height: 300px;
+    border: 2px solid #800000 ;
+    margin: 10px 20px 80px 20px;
+    border-radius: 5px;
+}
+table{
+    width: 80%;
+    margin: 20px auto;
+    margin-bottom: 40px;
+    border: 3px solid;
+    border-collapse: collapse;
+    border-color: #800000;
+    text-align: center;
+    background-color: floralwhite;
+}
+th{
+    font-size: 32px;
+    color:#800000;
+}
+td{
+    font-size: 18px;
+}
+.conclusion{
+text-align: center;
+color: #800000;
+}
+.texts{
+    font-size: 20px;
+    text-align: center;
+    border: 2px solid #800000;
+    margin: 10px 20px 20px 20px;
+    padding: 20px 20px 20px 20px;
+    border-radius: 5px;
+    background-color: floralwhite;
+}
+
+    /* Cart function */
+    .Symbol ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+}
+
+.Symbol ul li {
+    display: inline;
+}
+
+.Symbol ul li a img {
+    vertical-align: middle;
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+}
+
+.Symbol ul li a img:hover {
+    transform: scale(1.1);
+}
+
+.cart-box {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100%;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    z-index: 1001;
+    transform: translateY(100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: white;
+}
+
+.cart-box.active {
+    transform: translateX(0);
+}
+
+.cart-box h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: black;
+    text-align: center;
+}
+
+#cart-message {
+    text-align: center;
+    color: black;
+    font-size: 1rem;
+}
+
+#cart-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+#cart-items li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid maroon;
+}
+
+.cart-box button {
+    align-self: center;
+    padding: 0.8rem 1.5rem;
+    background-color: maroon;
+    color:white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+.cart-box button:hover {
+    background-color: green;
+}
+/* Footer Styles */
+.footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    background-color:#800000;
+    padding: 10px 10px;
+    color: white;
+}
+.copyright {
+    display: flex;
+    color: black;
+    font-size: small;
+    font-family: italic;
+    align-items: center;
+    padding: 10px 10px;
+    justify-content: center;
+}
+.ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: white !important;
+}
+.ul:hover{
+    background-color: #800000;
+    color: white;
+    transition: background-color 0.3s ease;
+    transition: color 0.3s ease;
+}
+
+.ul li{
+    margin-bottom: 10px;
+}
+
+.ul li a{
+    color: white;
+    text-decoration: none;
+}
+
+</style>
+<body>
+    <!-- navigation bar here -->
+    <header>
+        <div class="navbar">
+            <h2>ETERNAL</h2>
+            <nav>
+                <div class="homes">
+                    <ul>
+                        <li><a href="../venv/home.html">Home</a></li>
+                        <li><a href="../venv/Blog.html">Blog</a></li>
+                        <li><a href="../products all/products.html">Product</a></li>
+                        <li><a href="./Research.html">Research</a></li>
+                        <li><a href="../venv/aboutus.html">About Us</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <!-- it is symbols i.e. cart profile logo -->
+            <div class="Symbol">
+                <ul>
+                    <li><a onclick="toggleCart()">
+                            <img src="../photos/CART.JPG" alt="cart Symbol" width="40" height="24" class="cart">
+                        </a>
+                    </li>
+                    <li><a href="profile">
+                            <img src="../photos/profile.png.webp" alt="profile" width="40" height="24" class="shape">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="cart-box" class="cart-box">
+            <h3 >Your Cart</h3>
+            <!-- Message when cart is empty -->
+            <div id="cart-message" style="display: none;">
+                <p>No products in the cart.</p>
+                <button onclick="goToShopping()">Go to Shopping</button>
+            </div>
+            <!-- List of products in the cart -->
+            <ul id="cart-items" style="display: none;"></ul>
+            <button onclick="clearCart()">Clear Cart</button>
+        </div>
+    </header>
+    <!-- navigation bar ends here -->
+<h2 class="top">Reference Websites</h2>
+<ol class="list">
+    <li>Omega</li>
+    <li>Rolex</li>
+    <li>Rado</li>
+</b></ol>
+<section id="home">
+    <h2 class="home-title">Home page:</h2>
+    <div class="box">
+      <img src="./omega1.png">
+      <img src="./rolex1.png">
+      <img src="./rado1.png">
+      <img src="./Eternal1.png">
+    </div>
+</section>
+<section id="product">
+    <h2 class="pro-title">Product page:</h2>
+    <div class="box">
+        <img src="./omega2.png">
+        <img src="./rolex2.png">
+        <img src="./rado2.png">
+        <img src="./Eternal2.png">
+      </div>
+</section>
+<section id="footer">
+    <h2 class="foo-title">Footer section:</h2>
+    <div class="box">
+        <img src="./omega3.png">
+        <img src="./rolex3.png">
+        <img src="./rado3.png">
+        <img src="./Eternal3.png">
+      </div>
+</section>
+<section id="form">
+    <h2 class="form-title">Form:</h2>
+    <div class="box">
+        <img src="./omega4.png">
+        <img src="./rado4.png">
+      </div>
+</section>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Omega</th>
+            <th>Rolex</th>
+            <th>Rado</th>
+            <th>Our website</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Omega  has a luxurious aesthetic in their webiste. The red and white
+                color combination looks simple yet impactful.
+            </td>
+            <td>Rolex shows very high-end aesthetic in their website.It's bold yet classy
+                design defines its luxury.
+            </td>
+            <td>Rado has a very moder aesthetic that shoes is relevancy.
+                The color theme suits the brand's identity.
+            </td>
+            <td>Our website presents strong aesthetic.The bold red color helps our 
+                website to stand out.
+            </td>
+        </tr>
+        <tr>
+            <td>Omega has a well-structured site which also has a menu 
+                bar that includes all the links to the important pages 
+                making it interactive.
+            </td>
+            <td>Rolex has a very sophisticated design with a very userfriendly
+                services. It's detailed features makes the experience more comfortable.
+            </td>
+            <td>Rado has a clean ad simple navigations which makes the webiste well responsive.
+                It's easy layout makes the website user friendly.
+            </td>
+            <td>Our website also has easy to access features which makes the user feel comfortable while
+                using our site. We made our design clean and easy to use to improve thr UX.
+            </td>
+        </tr>
+        <tr>
+            <td>Omega focuses more on its heritage of the brand.
+                It's website potrays it's history through storytelling.
+            </td>
+            <td>Rolex maintains it's brand identity while maintaining exclusivity 
+                and emphasizing on precision.
+            </td>
+            <td>Rado focuses more on their innovative craftsmanship. It focuses on 
+                creativity and maintaining it.</td>
+            <td>Our website has a clear goal as we focus on showing modern aesthetic
+                and what the audiences want.
+            </td>
+        </tr>
+        <tr>
+            <td>Omega does a great job on showcasing the brand's identity through their 
+                products. </td>
+            <td>Rolex showcase their products in an exclusive way maintaining the brand's culture.</td>
+            <td>Rado's content is very detailed for their product.
+                It offers an option to buy watches through their website.
+            </td>
+            <td>Our website also does a good job showcasing the products in a
+                clean way. It also hs different options for the users to choose from.
+            </td>
+        </tr>
+    </tbody>
+</table>
+<h2 class="conclusion">Here's a detailed Write-up</h2>
+<div class="texts">
+  <p>
+    This analysis shows how all the website have different designs to present to their respective audiences.
+    Each website showcases their own uniqueness through their designs and features. Some website does a great 
+    job delievering such experience that fits their brand's identity. All the website have their own visual identity
+    and present the users friendlu and comfortable experience. Each website has their own story to show to their 
+    audience. The webiste showcases their product in a comfortable way for user of all group to feel easy to shop.
+  </p> 
+  <p>
+   Omega doesn't hide its luxury by creating a perfect classy design.
+   It's color combination perfectly compliments the brand simplicity.
+   Omega has the perfect combination of simple and expensive.
+   It's website also has a different elegence to it. The brand's webpage fits 
+   its elegant identity.
+  </p>
+  <p>
+    Rolex provides exclusivity and carters an audience with a expensive and luxurious taste in watches.
+    It has a great history and a long importance. It showcases the perfect example of the perfect experience of
+    a traditional watches. It's website also doesnt hides it's class and importance of it's heritage.
+    Rolex's brand maintains its identity by making a flawless webpage. 
+  </p>
+  <p>
+    Rado also has a different class to it. It has a modern and very sleek design. It's website is 
+    a whole different aesthetic. It's pages presents perfect boldness which is just enough to make users 
+    captivated. It's basic color combination make its so simple yet very loud. It perfectly compliments the brand's 
+    creative identity. 
+  </p>
+</div>
+<!-- footer starts here -->
+<footer class="footer">
+    <div>
+        <h3>Eternal</h3>
+        <p>your own place for exceptional accessories</p>
+        <p>Quality you can trust</p>
+        <a href="facebook">
+            <img src="../photos/facebook22.jpeg" alt="facebook" width="20">
+        </a>
+        <a href="insta">
+            <img src="../photos/insta22.jpeg" alt="insta" width="20">
+        </a>
+        <a href="linkedin">
+            <img src="../photos/linked22.png" alt="linkedin" width="20">
+        </a>
+        <a href="twitter">
+            <img src="../photos/twitter2.png" alt="twitter" width="20">
+        </a>
+    </div>
+    <div>
+        <h3>Quick Links</h3>
+        <ul class="ul">
+            <li><a href="../venv/home.html">Home</a></li>
+            <li><a href="../venv/Blog.html">Blog</a></li>
+            <li><a href="../products all/products.html">Product</a></li>
+            <li><a href="./Research.html">Research</a></li>
+            <li><a href="../venv/aboutus.html">About Us</a></li>
+        </ul>
+    </div>
+    <div>
+        <h3>Customer Services</h3>
+        <p>Shipping & Refunds</p>
+        <p>Privacy and Policy</p>
+        <p>Terms of Services</p>
+        <p>Contact Us</p>
+        <p>Support</p>
+    </div>
+    <div>
+        <h3>Contact Us</h3>
+        <p><b>Email:</b> Eternal@gmail.com</p>
+        <p><b>Phone:</b> 98********</p>
+        <p><b>Address:</b> Biratnagar-07, Nepal</p>
+    </div>
+</footer>
+<div class="copyright">
+    <p>© 2025. Eternal. All rights Reserved.</p>
+<!-- footer ends here -->
+
+
+<!-- javaScripot for Cart Function -->
+ <script>
+    2// Load cart items from localStorage on page load
+let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+// Toggle cart visibility
+function toggleCart() {
+    const cartBox = document.getElementById("cart-box");
+    cartBox.classList.toggle("active");
+    updateCartUI();
+}
+
+// Add item to cart
+function addToCart(productName) {
+    cartItems.push({ name: productName, quantity: 1 });
+    updateCartUI();
+    saveCartToLocalStorage();
+}
+
+// Update cart UI
+function updateCartUI() {
+    const cartItemsList = document.getElementById("cart-items");
+    const cartMessage = document.getElementById("cart-message");
+
+    if (cartItems.length === 0) {
+        cartMessage.style.display = "block";
+        cartItemsList.style.display = "none";
+    } else {
+        cartMessage.style.display = "none";
+        cartItemsList.style.display = "block";
+
+        cartItemsList.innerHTML = cartItems
+            .map(
+                (item, index) => `
+            <li>
+                <span>${item.name}</span>
+                <button onclick="removeFromCart(${index})">Remove</button>
+            </li>`
+            )
+            .join("");
+    }
+}
+
+// Remove item from cart
+function removeFromCart(index) {
+    cartItems.splice(index, 1);
+    updateCartUI();
+    saveCartToLocalStorage();
+}
+
+// Clear cart
+function clearCart() {
+    cartItems = [];
+    updateCartUI();
+    saveCartToLocalStorage();
+}
+
+// Go to shopping page
+function goToShopping() {
+    window.location.href = "/shop"; // Replace with your shop page URL
+}
+
+// Save cart to localStorage
+function saveCartToLocalStorage() {
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+}
+ </script>
+</body>
+</html>
